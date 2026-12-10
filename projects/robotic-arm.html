@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>2-Axis Robotic Arm — Prakrit Ramachandran</title>
+<meta name="description" content="3D-printed pick-and-place robotic arm: NEMA 17 shoulder through a 9:1 printed gear reduction, servo wrist and gear-driven claw, ESP32 firmware with force-sensor limits and a browser control page."/>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+<link rel="canonical" href="https://prakrit-portfolio.vercel.app/projects/robotic-arm"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="2-Axis Robotic Arm — Prakrit Ramachandran"/>
+<meta property="og:description" content="3D-printed pick-and-place robotic arm: NEMA 17 shoulder through a 9:1 printed gear reduction, servo wrist and gear-driven claw, ESP32 firmware with force-sensor limits and a browser control page."/>
+<meta property="og:image" content="https://prakrit-portfolio.vercel.app/assets/img/robotic-arm-1600.jpg"/>
+<meta property="og:url" content="https://prakrit-portfolio.vercel.app/projects/robotic-arm"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+
+<section class="sheet" aria-label="2-Axis Robotic Arm case study">
+  <div class="sheet-inner">
+    <div class="zones" aria-hidden="true">
+      <span class="zx" style="left:25%">7</span><span class="zx" style="left:50%">5</span><span class="zx" style="left:75%">3</span>
+      <span class="zx b" style="left:25%">7</span><span class="zx b" style="left:50%">5</span><span class="zx b" style="left:75%">3</span>
+      <span class="zy" style="top:30%">D</span><span class="zy" style="top:65%">B</span>
+      <span class="zy r" style="top:30%">D</span><span class="zy r" style="top:65%">B</span>
+    </div>
+
+    <div class="navstrip">
+      <a class="brand" href="/">PRAKRIT RAMACHANDRAN <span class="slash">//</span> PORTFOLIO</a>
+      <nav aria-label="Primary">
+        <a href="/">INDEX</a>
+        <a href="/projects" aria-current="page">PROJECTS</a>
+        <a href="/about">ABOUT</a>
+        <a href="/resume">RESUME</a>
+        <a href="/contact">CONTACT</a>
+      </nav>
+    </div>
+
+    <div class="sheet-head">
+      <h1>PR-008 — 2-Axis Robotic Arm</h1>
+      <span class="ref"><a href="/projects">← BACK TO ALL PROJECTS</a></span>
+    </div>
+
+    <div class="cs">
+      <figure class="cs-fig">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/robotic-arm-800.webp 800w, /assets/img/robotic-arm-1600.webp 1600w" sizes="(max-width:880px) 92vw, 620px"/>
+          <img src="/assets/img/robotic-arm-1600.jpg" alt="Onshape render of the 2-axis robotic arm: NEMA 17 stepper and printed gearbox on a tower, forearm with wrist servo, and a two-finger claw holding a ball" width="1600" height="1050" fetchpriority="high"/>
+        </picture>
+        <span class="balloon" style="left:20%;top:48%">1</span>
+        <span class="balloon" style="left:56%;top:59%">2</span>
+        <span class="balloon" style="left:85%;top:69%">3</span>
+        <figcaption>FIG 1 — FULL ASSEMBLY, ISOMETRIC. BALLOONS REF. NOTES.</figcaption>
+      </figure>
+
+      <div class="cs-notes">
+        <h2>Design Notes</h2>
+        <p class="sub">ROLE: DESIGNER + BUILDER — CAD, ASSEMBLY, 3D PRINTING, FIRMWARE · TOOLS: ONSHAPE, FUSION 360, FDM, ESP32</p>
+        <p style="font-size:12.5px;color:var(--ink2);margin-bottom:20px">A 3D-printed pick-and-place arm for UW ME 480 that picks up a 2.5 in ball and places it at a second position. It moves in one vertical plane: a stepper-driven shoulder, a servo-driven wrist and a gear-driven claw, run by an ESP32 that uses force-sensitive resistors as its travel limits and grip sensor.</p>
+        <ol class="notelist">
+          <li><b>Shoulder gearbox</b> — a NEMA 17 drives the arm through a 9:1 printed spur reduction (5 steps per degree), enough torque to lift the arm, servos and ball. Gears modeled in Fusion 360 and re-mated in Onshape.</li>
+          <li><b>Forearm + wrist</b> — two printed halves sandwich a recessed MG996R servo held with heat-set inserts so its torque can't twist it loose; the wrist holds a fixed angle through the carry.</li>
+          <li><b>Claw + control</b> — two meshing 48 mm gears close curved fingers around the ball. Firmware runs a non-blocking five-position cycle: drive down to a limit FSR (re-zero), grip, lift, drive up to the second limit FSR, release. A Web Serial page jogs every axis live, edits positions and pin assignments, and flashes new firmware from the browser.</li>
+        </ol>
+        <table class="spec">
+          <caption>SPECIFICATIONS</caption>
+          <tbody>
+            <tr><td class="k">TYPE</td><td class="v">COURSE PROJECT — UW ME 480</td></tr>
+            <tr><td class="k">AXES</td><td class="v">2 (SHOULDER, WRIST) + CLAW</td></tr>
+            <tr><td class="k">DRIVE</td><td class="v">NEMA 17, 9:1 · MG996R · SG90</td></tr>
+            <tr><td class="k">SENSING</td><td class="v">3 FSRs — 2 LIMITS + GRIP</td></tr>
+            <tr><td class="k">PARTS</td><td class="v">40+ FDM PLA</td></tr>
+            <tr><td class="k">CONTROL</td><td class="v">ESP32 · WEB SERIAL</td></tr>
+          </tbody>
+        </table>
+        <div class="cs-actions">
+          <a class="btn solid" href="https://me480-robotic-arm.vercel.app" target="_blank" rel="noopener">PROJECT SITE + CODE ↗</a>
+          <a class="btn" href="https://youtu.be/xCqT0exTvf4" target="_blank" rel="noopener">WATCH VIDEO ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-block">
+      <p class="video-cap"><span>VID 1 — PICK-AND-PLACE DEMO</span><span>CLICK TO PLAY — LOADS YOUTUBE</span></p>
+      <button class="yt" data-video="xCqT0exTvf4" data-title="2-Axis Robotic Arm — video" aria-label="Play video: 2-Axis Robotic Arm">
+        <img src="https://i.ytimg.com/vi/xCqT0exTvf4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"/>
+        <span class="ytlbl">PR-008 — VIDEO</span>
+        <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <nav class="sheetnav" aria-label="Adjacent sheets">
+      <a href="/projects/proplane">← PR-007 PROPLANE</a>
+      <span class="spacer"></span>
+      <a href="/about">PERSONNEL DATA SHEET →</a>
+    </nav>
+
+    <div class="titleblock" role="presentation">
+      <div class="tb wide name"><span class="k">NAME</span><span class="v">PRAKRIT RAMACHANDRAN</span></div>
+      <div class="tb"><span class="k">DATE</span><span class="v">2026-12</span></div>
+      <div class="tb"><span class="k">REV</span><span class="v">A</span></div>
+      <div class="tb wide"><span class="k">TITLE</span><span class="v">2-AXIS ROBOTIC ARM — CASE STUDY</span></div>
+      <div class="tb"><span class="k">SCALE</span><span class="v">NTS</span></div>
+      <div class="tb"><span class="k">SHEET</span><span class="v">10 OF 13</span></div>
+      <div class="tb wide"><span class="k">DWG NO.</span><span class="v">PR-008</span></div>
+      <div class="tb"><span class="k">CATEGORY</span><span class="v">COURSE</span></div>
+      <div class="tb"><span class="k">UNITS</span><span class="v">IN</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-note">
+  <span>© 2026 PRAKRIT RAMACHANDRAN — PORTFOLIO DRAWING SET</span>
+  <span><a href="mailto:prakrit@uw.edu">PRAKRIT@UW.EDU</a> · <a href="https://www.linkedin.com/in/prakrit-ramachandran-660112269/" target="_blank" rel="noopener">LINKEDIN</a> · <a href="https://github.com/prakritr" target="_blank" rel="noopener">GITHUB</a></span>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
