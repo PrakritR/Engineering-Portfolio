@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450">
+<rect width="720" height="450" fill="#f8f7f2"/>
+<g stroke="#34295a" stroke-width="4" fill="none" stroke-linejoin="round">
+<path fill="#e6e1ed" d="M102 274 Q123 167 231 167 H539 L618 75 H662 L642 252 L553 312 H119Z"/>
+<path d="M116 251H634" stroke="#ad8343" stroke-width="8"/>
+<path d="M64 164Q96 164 80 249Q48 327 78 337Q105 321 80 249Q50 185 64 164Z" fill="#53447b"/>
+<path d="M80 249H236" stroke-width="9"/>
+<rect x="188" y="205" width="371" height="101" rx="6" fill="#fff"/>
+<circle cx="227" cy="250" r="24"/><circle cx="288" cy="250" r="37"/>
+<ellipse cx="288" cy="250" rx="36" ry="16" transform="rotate(-24 288 250)" fill="#b7abc8"/>
+<path d="M328 226V277M328 252H417" stroke-width="8"/>
+<path d="M419 130V232M511 130V232M411 280H597M411 125H521"/>
+<g fill="#dfb460"><rect x="430" y="145" width="70" height="24"/><rect x="430" y="179" width="70" height="24"/><rect x="430" y="213" width="70" height="24"/><rect x="479" y="250" width="70" height="24"/></g>
+<path d="M556 259h55l-12 -10m12 10-12 10M465 116V77M288 292V351M80 158V112" stroke-width="2"/>
+</g><g font-family="monospace" font-size="19" fill="#34295a" text-anchor="middle"><text x="97" y="98">01 CRANK</text><text x="465" y="62">02 REFILL HATCH</text><text x="288" y="379">03 CAM + FOLLOWER</text><text x="585" y="356">OUTPUT →</text></g></svg>
